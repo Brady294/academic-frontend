@@ -1,20 +1,12 @@
-import api from "@/lib/axios";
 
-/*
-|--------------------------------------------------------------------------
-| TYPES
-|--------------------------------------------------------------------------
-*/
+import api from "@/lib/axios";
 
 export type AdminConversation = {
   id: number;
   student_id: number;
-
   subject: string | null;
-
   student_name?: string | null;
   student_email?: string | null;
-
   created_at: string;
   updated_at: string;
 };
@@ -22,61 +14,71 @@ export type AdminConversation = {
 export type AdminMessage = {
   id: number;
   conversation_id: number;
-
   sender: string;
-  message: string;
+  message: string | null;
   attachment: string | null;
-
   created_at: string;
+};
+
+type ConversationsResponse = {
+  success: boolean;
+  conversations: AdminConversation[];
+  error?: string;
+};
+
+type MessagesResponse = {
+  success: boolean;
+  conversation: AdminConversation;
+  messages: AdminMessage[];
+  error?: string;
+};
+
+type SendMessageResponse = {
+  success: boolean;
+  message: AdminMessage;
+  error?: string;
 };
 
 /*
 |--------------------------------------------------------------------------
 | GET ADMIN CONVERSATIONS
 |--------------------------------------------------------------------------
-|
-| GET /api/admin/messages
-|
 */
 
-export async function getAdminConversations(): Promise<
-  AdminConversation[]
-> {
-  const response =
-    await api.get<AdminConversation[]>(
-      "/admin/messages"
-    );
+export async function getAdminConversations(): Promise<AdminConversation[]> {
+  const response = await api.get<ConversationsResponse>("/admin/messages");
 
-  return response.data;
+  if (!response.data.success) {
+    throw new Error("Unable to load conversations.");
+  }
+
+  return response.data.conversations || [];
 }
 
 /*
 |--------------------------------------------------------------------------
 | GET CONVERSATION MESSAGES
 |--------------------------------------------------------------------------
-|
-| GET /api/admin/messages/:id
-|
 */
 
 export async function getAdminMessages(
   conversationId: number
 ): Promise<AdminMessage[]> {
-  const response =
-    await api.get<AdminMessage[]>(
-      `/admin/messages/${conversationId}`
-    );
+  const response = await api.get<MessagesResponse>(
+    `/admin/messages/${conversationId}`
+  );
 
-  return response.data;
+  if (!response.data.success) {
+    throw new Error("Unable to load conversation messages.");
+  }
+
+  return response.data.messages || [];
 }
 
 /*
 |--------------------------------------------------------------------------
 | SEND ADMIN MESSAGE
 |--------------------------------------------------------------------------
-|
-| POST /api/admin/messages/:id
-|
 */
 
 export async function sendAdminMessage(
@@ -84,14 +86,17 @@ export async function sendAdminMessage(
   message: string,
   attachment: string | null = null
 ): Promise<AdminMessage> {
-  const response =
-    await api.post<AdminMessage>(
-      `/admin/messages/${conversationId}`,
-      {
-        message,
-        attachment,
-      }
-    );
+  const response = await api.post<SendMessageResponse>(
+    `/admin/messages/${conversationId}`,
+    {
+      message,
+      attachment,
+    }
+  );
 
-  return response.data;
+  if (!response.data.success || !response.data.message) {
+    throw new Error("Unable to send message.");
+  }
+
+  return response.data.message;
 }
