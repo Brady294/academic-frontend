@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -116,7 +117,7 @@ export default function HeroCalculator() {
    * <= 72 hours = 1.2
    * > 72 hours = 1.0
    *
-   * Deposit = 60%
+   * The full quoted amount is due upfront.
    */
   async function handleCalculatePrice() {
     setError("");
@@ -670,7 +671,7 @@ export default function HeroCalculator() {
               >
                 <div className="text-center">
                   <p className="card-text text-sm">
-                    Estimated Total
+                    Full Amount Due
                   </p>
 
                   <div className="mt-2 text-4xl font-black tracking-wide text-blue-600 sm:text-5xl dark:text-blue-400">
@@ -696,41 +697,18 @@ export default function HeroCalculator() {
                       </p>
                     </div>
 
-                    {/* Deposit */}
+                    {/* Payment Requirement */}
 
                     <div className="rounded-xl bg-green-50 p-3 dark:bg-green-950/40">
                       <p className="text-xs font-medium text-slate-500">
-                        60% Deposit
+                        Payment Requirement
                       </p>
 
                       <p className="mt-1 text-lg font-bold text-green-600">
-                        {pricing.deposit_converted ??
-                          `$${formatMoney(
-                            pricing.deposit_usd
-                          )}`}
+                        100% Upfront
                       </p>
                     </div>
                   </div>
-
-                  {/* Balance */}
-
-                  {pricing.balance_usd !==
-                    undefined &&
-                    pricing.balance_usd !==
-                      null && (
-                      <div className="mt-3 rounded-xl bg-slate-50 p-3 dark:bg-slate-800">
-                        <p className="text-xs font-medium text-slate-500">
-                          Remaining Balance
-                        </p>
-
-                        <p className="mt-1 text-lg font-bold text-slate-700 dark:text-slate-200">
-                          {pricing.balance_converted ??
-                            `$${formatMoney(
-                              pricing.balance_usd
-                            )}`}
-                        </p>
-                      </div>
-                    )}
 
                   <div className="mt-4 flex items-start gap-2 text-left">
                     <Info
@@ -738,8 +716,12 @@ export default function HeroCalculator() {
                       className="mt-0.5 shrink-0 text-blue-600"
                     />
 
-                    
-                    
+                    <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">
+                      The full quoted amount is due
+                      upfront after your order is
+                      submitted. Payment instructions
+                      will be provided with your order.
+                    </p>
                   </div>
                 </div>
               </motion.div>
