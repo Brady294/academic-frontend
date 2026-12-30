@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -243,7 +244,7 @@ export default function UpcomingDeadlines() {
 
                         {formatDeadline(
                           order.deadline,
-                          order.client_timezone
+                          order.client_timezone ?? undefined
                         )}
 
                       </span>
