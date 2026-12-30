@@ -46,112 +46,37 @@ interface UploadedFile {
 ========================================================= */
 
 const TIME_ZONES = [
-  {
-    value: "Africa/Nairobi",
-    label: "Nairobi (EAT, UTC+3)",
-  },
-  {
-    value: "Africa/Lagos",
-    label: "Lagos (WAT, UTC+1)",
-  },
-  {
-    value: "Africa/Johannesburg",
-    label: "Johannesburg (SAST, UTC+2)",
-  },
-  {
-    value: "Africa/Cairo",
-    label: "Cairo (EET)",
-  },
-  {
-    value: "Africa/Casablanca",
-    label: "Casablanca (Morocco)",
-  },
-  {
-    value: "Africa/Accra",
-    label: "Accra (GMT, UTC+0)",
-  },
-  {
-    value: "Europe/London",
-    label: "London (UK)",
-  },
-  {
-    value: "Europe/Paris",
-    label: "Paris (Central Europe)",
-  },
-  {
-    value: "Europe/Berlin",
-    label: "Berlin (Central Europe)",
-  },
-  {
-    value: "Europe/Moscow",
-    label: "Moscow (MSK, UTC+3)",
-  },
-  {
-    value: "Asia/Dubai",
-    label: "Dubai (GST, UTC+4)",
-  },
-  {
-    value: "Asia/Kolkata",
-    label: "India (IST, UTC+5:30)",
-  },
-  {
-    value: "Asia/Singapore",
-    label: "Singapore (SGT, UTC+8)",
-  },
-  {
-    value: "Asia/Shanghai",
-    label: "China (CST, UTC+8)",
-  },
-  {
-    value: "Asia/Tokyo",
-    label: "Tokyo (JST, UTC+9)",
-  },
-  {
-    value: "Australia/Sydney",
-    label: "Sydney (AEST/AEDT)",
-  },
-  {
-    value: "Pacific/Auckland",
-    label: "Auckland (NZST/NZDT)",
-  },
-  {
-    value: "America/New_York",
-    label: "New York (Eastern Time)",
-  },
-  {
-    value: "America/Chicago",
-    label: "Chicago (Central Time)",
-  },
-  {
-    value: "America/Denver",
-    label: "Denver (Mountain Time)",
-  },
-  {
-    value: "America/Los_Angeles",
-    label: "Los Angeles (Pacific Time)",
-  },
-  {
-    value: "America/Toronto",
-    label: "Toronto (Eastern Time)",
-  },
-  {
-    value: "America/Vancouver",
-    label: "Vancouver (Pacific Time)",
-  },
-  {
-    value: "America/Sao_Paulo",
-    label: "São Paulo (BRT)",
-  },
+  { value: "Africa/Nairobi", label: "Nairobi (EAT, UTC+3)" },
+  { value: "Africa/Lagos", label: "Lagos (WAT, UTC+1)" },
+  { value: "Africa/Johannesburg", label: "Johannesburg (SAST, UTC+2)" },
+  { value: "Africa/Cairo", label: "Cairo (EET)" },
+  { value: "Africa/Casablanca", label: "Casablanca (Morocco)" },
+  { value: "Africa/Accra", label: "Accra (GMT, UTC+0)" },
+  { value: "Europe/London", label: "London (UK)" },
+  { value: "Europe/Paris", label: "Paris (Central Europe)" },
+  { value: "Europe/Berlin", label: "Berlin (Central Europe)" },
+  { value: "Europe/Moscow", label: "Moscow (MSK, UTC+3)" },
+  { value: "Asia/Dubai", label: "Dubai (GST, UTC+4)" },
+  { value: "Asia/Kolkata", label: "India (IST, UTC+5:30)" },
+  { value: "Asia/Singapore", label: "Singapore (SGT, UTC+8)" },
+  { value: "Asia/Shanghai", label: "China (CST, UTC+8)" },
+  { value: "Asia/Tokyo", label: "Tokyo (JST, UTC+9)" },
+  { value: "Australia/Sydney", label: "Sydney (AEST/AEDT)" },
+  { value: "Pacific/Auckland", label: "Auckland (NZST/NZDT)" },
+  { value: "America/New_York", label: "New York (Eastern Time)" },
+  { value: "America/Chicago", label: "Chicago (Central Time)" },
+  { value: "America/Denver", label: "Denver (Mountain Time)" },
+  { value: "America/Los_Angeles", label: "Los Angeles (Pacific Time)" },
+  { value: "America/Toronto", label: "Toronto (Eastern Time)" },
+  { value: "America/Vancouver", label: "Vancouver (Pacific Time)" },
+  { value: "America/Sao_Paulo", label: "São Paulo (BRT)" },
 ];
 
 /* =========================================================
    SUBJECTS
 ========================================================= */
 
-const SUBJECTS: Record<
-  AcademicLevel,
-  string[]
-> = {
+const SUBJECTS: Record<AcademicLevel, string[]> = {
   "High School": [
     "Mathematics",
     "English Language",
@@ -191,10 +116,8 @@ const SUBJECTS: Record<
     "Entrepreneurship",
     "Human Resource Management",
     "Project Management",
-
     "Mathematics",
     "Statistics",
-
     "Computer Science",
     "Information Technology",
     "Software Engineering",
@@ -202,7 +125,6 @@ const SUBJECTS: Record<
     "Cybersecurity",
     "Artificial Intelligence",
     "Information Systems",
-
     "Engineering",
     "Civil Engineering",
     "Mechanical Engineering",
@@ -210,50 +132,38 @@ const SUBJECTS: Record<
     "Electronic Engineering",
     "Chemical Engineering",
     "Biomedical Engineering",
-
     "Architecture",
-
     "Medicine",
     "Nursing",
     "Public Health",
     "Pharmacy",
     "Dentistry",
-
     "Biology",
     "Biotechnology",
     "Chemistry",
     "Physics",
-
     "Environmental Science",
     "Environmental Studies",
-
     "Psychology",
     "Sociology",
     "Social Work",
-
     "Political Science",
     "International Relations",
     "Law",
     "Criminology",
-
     "Education",
     "Curriculum Studies",
-
     "History",
     "Geography",
     "Philosophy",
-
     "English",
     "Literature",
     "Linguistics",
-
     "Communication",
     "Media Studies",
     "Journalism",
-
     "Hospitality Management",
     "Tourism Management",
-
     "Other",
   ],
 
@@ -268,10 +178,8 @@ const SUBJECTS: Record<
     "Project Management",
     "International Business",
     "Entrepreneurship",
-
     "Public Administration",
     "Public Policy",
-
     "Computer Science",
     "Information Technology",
     "Software Engineering",
@@ -279,7 +187,6 @@ const SUBJECTS: Record<
     "Artificial Intelligence",
     "Cybersecurity",
     "Information Systems",
-
     "Engineering",
     "Civil Engineering",
     "Mechanical Engineering",
@@ -287,46 +194,35 @@ const SUBJECTS: Record<
     "Electronic Engineering",
     "Chemical Engineering",
     "Biomedical Engineering",
-
     "Architecture",
-
     "Medicine",
     "Nursing",
     "Public Health",
     "Pharmacy",
-
     "Biology",
     "Biotechnology",
     "Chemistry",
     "Physics",
-
     "Environmental Science",
-
     "Psychology",
     "Sociology",
     "Social Work",
-
     "Political Science",
     "International Relations",
     "Law",
     "Criminology",
-
     "Education",
     "Educational Leadership",
     "Curriculum Studies",
-
     "History",
     "Geography",
     "Philosophy",
-
     "English",
     "Literature",
     "Linguistics",
-
     "Communication",
     "Media Studies",
     "Journalism",
-
     "Other",
   ],
 };
@@ -423,9 +319,7 @@ function isTechnicalOrder(
 
   return TECHNICAL_KEYWORDS.some(
     (keyword) =>
-      combined.includes(
-        keyword.toLowerCase()
-      )
+      combined.includes(keyword.toLowerCase())
   );
 }
 
@@ -433,30 +327,17 @@ function isTechnicalOrder(
    TIMEZONE HELPERS
 ========================================================= */
 
-/**
- * Gets the timezone configured on the user's
- * phone/computer/browser.
- *
- * Example:
- * Africa/Nairobi
- * America/New_York
- * Europe/London
- */
 function getBrowserTimezone(): string {
   try {
     return (
-      Intl.DateTimeFormat().resolvedOptions()
-        .timeZone || "Africa/Nairobi"
+      Intl.DateTimeFormat().resolvedOptions().timeZone ||
+      "Africa/Nairobi"
     );
   } catch {
     return "Africa/Nairobi";
   }
 }
 
-/**
- * Converts the selected deadline into a readable
- * date/time using the selected timezone.
- */
 function formatDeadline(
   value: string,
   timezone: string
@@ -466,26 +347,17 @@ function formatDeadline(
   }
 
   try {
-    /*
-     * datetime-local has no timezone information.
-     *
-     * We intentionally interpret the selected
-     * deadline as belonging to the selected timezone.
-     */
     const date = new Date(value);
 
     if (Number.isNaN(date.getTime())) {
       return value;
     }
 
-    return new Intl.DateTimeFormat(
-      undefined,
-      {
-        timeZone: timezone,
-        dateStyle: "medium",
-        timeStyle: "short",
-      }
-    ).format(date);
+    return new Intl.DateTimeFormat(undefined, {
+      timeZone: timezone,
+      dateStyle: "medium",
+      timeStyle: "short",
+    }).format(date);
   } catch {
     return value;
   }
@@ -496,15 +368,7 @@ function formatDeadline(
 ========================================================= */
 
 export default function CreateOrderForm() {
-  /* -------------------------------------------------------
-     STEP
-  ------------------------------------------------------- */
-
   const [step, setStep] = useState<Step>(1);
-
-  /* -------------------------------------------------------
-     ORDER DETAILS
-  ------------------------------------------------------- */
 
   const [title, setTitle] = useState("");
 
@@ -513,122 +377,56 @@ export default function CreateOrderForm() {
 
   const [subject, setSubject] = useState("");
 
-  const [serviceType, setServiceType] =
-    useState("");
+  const [serviceType, setServiceType] = useState("");
 
-  const [deadline, setDeadline] =
-    useState("");
+  const [deadline, setDeadline] = useState("");
 
-  const [pages, setPages] =
-    useState("");
+  const [pages, setPages] = useState("");
 
-  const [spacing, setSpacing] =
-    useState("Double");
+  const [spacing, setSpacing] = useState("Double");
 
-  /* -------------------------------------------------------
-     TIMEZONE
-  ------------------------------------------------------- */
-
-  /*
-   * Start empty so the browser can determine the
-   * timezone on the client.
-   */
   const [timezone, setTimezone] =
     useState("Africa/Nairobi");
 
-  /*
-   * Indicates whether the timezone was automatically
-   * detected.
-   */
   const [timezoneDetected, setTimezoneDetected] =
     useState(false);
 
-  /* -------------------------------------------------------
-     REQUIREMENTS
-  ------------------------------------------------------- */
+  const [citationStyle, setCitationStyle] = useState("");
 
-  const [citationStyle, setCitationStyle] =
-    useState("");
+  const [instructions, setInstructions] = useState("");
 
-  const [instructions, setInstructions] =
-    useState("");
+  const [files, setFiles] = useState<UploadedFile[]>([]);
 
-  /* -------------------------------------------------------
-     FILES
-  ------------------------------------------------------- */
+  const [submitting, setSubmitting] = useState(false);
 
-  const [files, setFiles] =
-    useState<UploadedFile[]>([]);
+  const [submitError, setSubmitError] = useState("");
 
-  /* -------------------------------------------------------
-     SUBMISSION STATE
-  ------------------------------------------------------- */
-
-  const [submitting, setSubmitting] =
-    useState(false);
-
-  const [submitError, setSubmitError] =
-    useState("");
-
-  const [successMessage, setSuccessMessage] =
-    useState("");
-
-  /* =======================================================
-     AUTOMATIC TIMEZONE DETECTION
-  ======================================================= */
+  const [successMessage, setSuccessMessage] = useState("");
 
   useEffect(() => {
-    /*
-     * This runs only in the browser.
-     *
-     * The browser gets the timezone from the user's
-     * operating system / device settings.
-     */
-    const detectedTimezone =
-      getBrowserTimezone();
+    const detectedTimezone = getBrowserTimezone();
 
-    /*
-     * Check whether the detected timezone exists
-     * in our selectable timezone list.
-     */
-    const supportedTimezone =
-      TIME_ZONES.some(
-        (item) =>
-          item.value === detectedTimezone
-      );
+    const supportedTimezone = TIME_ZONES.some(
+      (item) => item.value === detectedTimezone
+    );
 
     if (supportedTimezone) {
       setTimezone(detectedTimezone);
     } else {
-      /*
-       * If the browser reports a timezone that is not
-       * included in our list, keep the detected IANA
-       * timezone so it can still be sent to the backend.
-       */
       setTimezone(detectedTimezone);
     }
 
     setTimezoneDetected(true);
   }, []);
 
-  /* -------------------------------------------------------
-     TECHNICAL ORDER
-  ------------------------------------------------------- */
+  const technicalOrder = isTechnicalOrder(
+    subject,
+    serviceType,
+    title,
+    instructions
+  );
 
-  const technicalOrder =
-    isTechnicalOrder(
-      subject,
-      serviceType,
-      title,
-      instructions
-    );
-
-  /* -------------------------------------------------------
-     SUBJECT LIST
-  ------------------------------------------------------- */
-
-  const subjects =
-    SUBJECTS[academicLevel];
+  const subjects = SUBJECTS[academicLevel];
 
   /* =======================================================
      VALIDATION
@@ -636,78 +434,49 @@ export default function CreateOrderForm() {
 
   function validateStepOne(): boolean {
     if (!title.trim()) {
-      setSubmitError(
-        "Please enter the assignment title."
-      );
+      setSubmitError("Please enter the assignment title.");
       return false;
     }
 
     if (!academicLevel) {
-      setSubmitError(
-        "Please select your academic level."
-      );
+      setSubmitError("Please select your academic level.");
       return false;
     }
 
     if (!subject) {
-      setSubmitError(
-        "Please select a subject."
-      );
+      setSubmitError("Please select a subject.");
       return false;
     }
 
     if (!serviceType) {
-      setSubmitError(
-        "Please select the type of work."
-      );
+      setSubmitError("Please select the type of work.");
       return false;
     }
 
     if (!deadline) {
-      setSubmitError(
-        "Please select your deadline."
-      );
+      setSubmitError("Please select your deadline.");
       return false;
     }
 
-    const deadlineDate =
-      new Date(deadline);
+    const deadlineDate = new Date(deadline);
 
-    if (
-      Number.isNaN(
-        deadlineDate.getTime()
-      )
-    ) {
-      setSubmitError(
-        "Please select a valid deadline."
-      );
+    if (Number.isNaN(deadlineDate.getTime())) {
+      setSubmitError("Please select a valid deadline.");
       return false;
     }
 
-    if (
-      deadlineDate.getTime() <=
-      Date.now()
-    ) {
-      setSubmitError(
-        "Please select a future deadline."
-      );
+    if (deadlineDate.getTime() <= Date.now()) {
+      setSubmitError("Please select a future deadline.");
       return false;
     }
 
-    if (
-      !pages ||
-      Number(pages) <= 0
-    ) {
-      setSubmitError(
-        "Please enter the number of pages."
-      );
+    if (!pages || Number(pages) <= 0) {
+      setSubmitError("Please enter the number of pages.");
       return false;
     }
 
     if (!timezone) {
-      setSubmitError(
-        "Please select your timezone."
-      );
+      setSubmitError("Please select your timezone.");
       return false;
     }
 
@@ -716,10 +485,7 @@ export default function CreateOrderForm() {
 
   function validateStepTwo(): boolean {
     if (!instructions.trim()) {
-      setSubmitError(
-        "Please provide instructions for your work."
-      );
-
+      setSubmitError("Please provide instructions for your work.");
       return false;
     }
 
@@ -739,7 +505,6 @@ export default function CreateOrderForm() {
       }
 
       setStep(2);
-
       return;
     }
 
@@ -777,41 +542,30 @@ export default function CreateOrderForm() {
   function handleFileChange(
     event: ChangeEvent<HTMLInputElement>
   ) {
-    const selectedFiles =
-      Array.from(
-        event.target.files ?? []
-      );
+    const selectedFiles = Array.from(
+      event.target.files ?? []
+    );
 
-    if (
-      selectedFiles.length === 0
-    ) {
+    if (selectedFiles.length === 0) {
       return;
     }
 
-    const newFiles =
-      selectedFiles.map(
-        (file) => ({
-          file,
-          id: `${file.name}-${file.size}-${file.lastModified}-${Math.random()}`,
-        })
-      );
+    const newFiles = selectedFiles.map((file) => ({
+      file,
+      id: `${file.name}-${file.size}-${file.lastModified}-${Math.random()}`,
+    }));
 
     setFiles((current) => [
       ...current,
       ...newFiles,
     ]);
 
-    /*
-     * Allows the same file to be selected again.
-     */
     event.target.value = "";
   }
 
   function removeFile(id: string) {
     setFiles((current) =>
-      current.filter(
-        (item) => item.id !== id
-      )
+      current.filter((item) => item.id !== id)
     );
   }
 
@@ -840,47 +594,18 @@ export default function CreateOrderForm() {
     try {
       setSubmitting(true);
 
-      /*
-       * IMPORTANT:
-       *
-       * There is NO budget here.
-       *
-       * The backend receives the order details and
-       * calculates the price.
-       *
-       * TIMEZONE has now been added so the backend
-       * knows which timezone the client selected.
-       */
-      const response =
-        await orderService.createOrder({
-          title: title.trim(),
-
-          subject,
-
-          service_type:
-            serviceType,
-
-          academic_level:
-            academicLevel,
-
-          pages: Number(pages),
-
-          spacing,
-
-          citation_style:
-            citationStyle ||
-            "Not Required",
-
-          deadline,
-
-          /*
-           * NEW
-           */
-          timezone,
-
-          instructions:
-            instructions.trim(),
-        });
+      const response = await orderService.createOrder({
+        title: title.trim(),
+        subject,
+        service_type: serviceType,
+        academic_level: academicLevel,
+        pages: Number(pages),
+        spacing,
+        citation_style: citationStyle || "Not Required",
+        deadline,
+        timezone,
+        instructions: instructions.trim(),
+      });
 
       const orderId =
         response?.order?.id ??
@@ -892,11 +617,6 @@ export default function CreateOrderForm() {
         "Your order has been submitted successfully."
       );
 
-      /*
-       * Give the success message a moment to display.
-       *
-       * There is no state update loop here.
-       */
       if (orderId) {
         window.setTimeout(() => {
           window.location.href =
@@ -904,10 +624,7 @@ export default function CreateOrderForm() {
         }, 800);
       }
     } catch (error: any) {
-      console.error(
-        "Create order error:",
-        error
-      );
+      console.error("Create order error:", error);
 
       const message =
         error?.response?.data?.message ||
@@ -926,10 +643,6 @@ export default function CreateOrderForm() {
 
   return (
     <div className="w-full pb-6">
-      {/* =================================================
-          HEADER
-      ================================================= */}
-
       <div className="mb-5">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
@@ -949,104 +662,77 @@ export default function CreateOrderForm() {
         </div>
       </div>
 
-      {/* =================================================
-          PROGRESS
-      ================================================= */}
-
       <div className="mb-5 rounded-2xl border border-gray-200 bg-white p-3 shadow-sm">
         <div className="flex items-center">
-          {[1, 2, 3].map(
-            (item, index) => {
-              const active =
-                step === item;
+          {[1, 2, 3].map((item, index) => {
+            const active = step === item;
+            const completed = step > item;
 
-              const completed =
-                step > item;
-
-              return (
-                <div
-                  key={item}
-                  className="flex min-w-0 flex-1 items-center"
-                >
-                  <div className="flex items-center gap-2">
-                    <div
-                      className={`
-                        flex h-8 w-8 shrink-0
-                        items-center justify-center
-                        rounded-full text-xs
-                        font-bold
-                        ${
-                          active ||
-                          completed
-                            ? "bg-blue-600 text-white"
-                            : "bg-gray-100 text-gray-500"
-                        }
-                      `}
-                    >
-                      {completed ? (
-                        <CheckCircle2
-                          size={16}
-                        />
-                      ) : (
-                        item
-                      )}
-                    </div>
-
-                    <span
-                      className={`
-                        hidden text-xs
-                        font-semibold sm:block
-                        ${
-                          active ||
-                          completed
-                            ? "text-blue-600"
-                            : "text-gray-400"
-                        }
-                      `}
-                    >
-                      {item === 1 &&
-                        "Details"}
-
-                      {item === 2 &&
-                        "Requirements"}
-
-                      {item === 3 &&
-                        "Review"}
-                    </span>
+            return (
+              <div
+                key={item}
+                className="flex min-w-0 flex-1 items-center"
+              >
+                <div className="flex items-center gap-2">
+                  <div
+                    className={`
+                      flex h-8 w-8 shrink-0
+                      items-center justify-center
+                      rounded-full text-xs
+                      font-bold
+                      ${
+                        active || completed
+                          ? "bg-blue-600 text-white"
+                          : "bg-gray-100 text-gray-500"
+                      }
+                    `}
+                  >
+                    {completed ? (
+                      <CheckCircle2 size={16} />
+                    ) : (
+                      item
+                    )}
                   </div>
 
-                  {index < 2 && (
-                    <div
-                      className={`
-                        mx-2 h-px flex-1
-                        ${
-                          step >
-                          item
-                            ? "bg-blue-600"
-                            : "bg-gray-200"
-                        }
-                      `}
-                    />
-                  )}
+                  <span
+                    className={`
+                      hidden text-xs
+                      font-semibold sm:block
+                      ${
+                        active || completed
+                          ? "text-blue-600"
+                          : "text-gray-400"
+                      }
+                    `}
+                  >
+                    {item === 1 && "Details"}
+                    {item === 2 && "Requirements"}
+                    {item === 3 && "Review"}
+                  </span>
                 </div>
-              );
-            }
-          )}
+
+                {index < 2 && (
+                  <div
+                    className={`
+                      mx-2 h-px flex-1
+                      ${
+                        step > item
+                          ? "bg-blue-600"
+                          : "bg-gray-200"
+                      }
+                    `}
+                  />
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
-
-      {/* =================================================
-          FORM
-      ================================================= */}
 
       <form
         onSubmit={handleSubmit}
         className="w-full"
       >
-        {/* =================================================
-            STEP 1
-        ================================================= */}
-
         {step === 1 && (
           <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
             <div className="border-b border-gray-100 px-4 py-4 sm:px-6">
@@ -1061,8 +747,6 @@ export default function CreateOrderForm() {
             </div>
 
             <div className="space-y-4 p-4 sm:p-6">
-              {/* TITLE */}
-
               <div>
                 <label className="mb-1.5 block text-sm font-semibold text-gray-700">
                   Assignment title
@@ -1072,16 +756,12 @@ export default function CreateOrderForm() {
                   type="text"
                   value={title}
                   onChange={(event) =>
-                    setTitle(
-                      event.target.value
-                    )
+                    setTitle(event.target.value)
                   }
                   placeholder="e.g. Marketing Strategy Report"
                   className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 />
               </div>
-
-              {/* LEVEL + SUBJECT */}
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
@@ -1090,26 +770,16 @@ export default function CreateOrderForm() {
                       size={16}
                       className="text-blue-600"
                     />
-
                     Academic level
                   </label>
 
                   <div className="relative">
                     <select
-                      value={
-                        academicLevel
-                      }
+                      value={academicLevel}
                       onChange={(event) => {
                         setAcademicLevel(
-                          event.target
-                            .value as AcademicLevel
+                          event.target.value as AcademicLevel
                         );
-
-                        /*
-                         * Reset subject when academic
-                         * level changes because the subject
-                         * list also changes.
-                         */
                         setSubject("");
                       }}
                       className="w-full appearance-none rounded-xl border border-gray-300 bg-white px-4 py-3 pr-10 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
@@ -1140,7 +810,6 @@ export default function CreateOrderForm() {
                       size={16}
                       className="text-blue-600"
                     />
-
                     Subject
                   </label>
 
@@ -1148,9 +817,7 @@ export default function CreateOrderForm() {
                     <select
                       value={subject}
                       onChange={(event) =>
-                        setSubject(
-                          event.target.value
-                        )
+                        setSubject(event.target.value)
                       }
                       className="w-full appearance-none rounded-xl border border-gray-300 bg-white px-4 py-3 pr-10 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                     >
@@ -1158,16 +825,14 @@ export default function CreateOrderForm() {
                         Select subject
                       </option>
 
-                      {subjects.map(
-                        (item) => (
-                          <option
-                            key={item}
-                            value={item}
-                          >
-                            {item}
-                          </option>
-                        )
-                      )}
+                      {subjects.map((item) => (
+                        <option
+                          key={item}
+                          value={item}
+                        >
+                          {item}
+                        </option>
+                      ))}
                     </select>
 
                     <ChevronDown
@@ -1178,8 +843,6 @@ export default function CreateOrderForm() {
                 </div>
               </div>
 
-              {/* SERVICE */}
-
               <div>
                 <label className="mb-1.5 block text-sm font-semibold text-gray-700">
                   Type of work
@@ -1189,9 +852,7 @@ export default function CreateOrderForm() {
                   <select
                     value={serviceType}
                     onChange={(event) =>
-                      setServiceType(
-                        event.target.value
-                      )
+                      setServiceType(event.target.value)
                     }
                     className="w-full appearance-none rounded-xl border border-gray-300 bg-white px-4 py-3 pr-10 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                   >
@@ -1199,16 +860,14 @@ export default function CreateOrderForm() {
                       Select type of work
                     </option>
 
-                    {SERVICE_TYPES.map(
-                      (item) => (
-                        <option
-                          key={item}
-                          value={item}
-                        >
-                          {item}
-                        </option>
-                      )
-                    )}
+                    {SERVICE_TYPES.map((item) => (
+                      <option
+                        key={item}
+                        value={item}
+                      >
+                        {item}
+                      </option>
+                    ))}
                   </select>
 
                   <ChevronDown
@@ -1218,8 +877,6 @@ export default function CreateOrderForm() {
                 </div>
               </div>
 
-              {/* DEADLINE + PAGES */}
-
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-gray-700">
@@ -1227,7 +884,6 @@ export default function CreateOrderForm() {
                       size={16}
                       className="text-blue-600"
                     />
-
                     Deadline
                   </label>
 
@@ -1235,16 +891,11 @@ export default function CreateOrderForm() {
                     type="datetime-local"
                     value={deadline}
                     onChange={(event) =>
-                      setDeadline(
-                        event.target.value
-                      )
+                      setDeadline(event.target.value)
                     }
                     min={new Date()
                       .toISOString()
-                      .slice(
-                        0,
-                        16
-                      )}
+                      .slice(0, 16)}
                     className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                   />
                 </div>
@@ -1260,9 +911,7 @@ export default function CreateOrderForm() {
                     step="1"
                     value={pages}
                     onChange={(event) =>
-                      setPages(
-                        event.target.value
-                      )
+                      setPages(event.target.value)
                     }
                     placeholder="e.g. 10"
                     className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
@@ -1270,17 +919,12 @@ export default function CreateOrderForm() {
                 </div>
               </div>
 
-              {/* =================================================
-                  TIMEZONE
-              ================================================= */}
-
               <div>
                 <label className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-gray-700">
                   <Clock3
                     size={16}
                     className="text-blue-600"
                   />
-
                   Your timezone
                 </label>
 
@@ -1288,41 +932,27 @@ export default function CreateOrderForm() {
                   <select
                     value={timezone}
                     onChange={(event) =>
-                      setTimezone(
-                        event.target.value
-                      )
+                      setTimezone(event.target.value)
                     }
                     className="w-full appearance-none rounded-xl border border-gray-300 bg-white px-4 py-3 pr-10 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                   >
-                    {/*
-                     * If the browser detects a timezone that
-                     * isn't in our predefined list, add it
-                     * dynamically so the selected value is
-                     * still visible.
-                     */}
                     {!TIME_ZONES.some(
-                      (item) =>
-                        item.value ===
-                        timezone
+                      (item) => item.value === timezone
                     ) &&
                       timezone && (
-                        <option
-                          value={timezone}
-                        >
+                        <option value={timezone}>
                           {timezone}
                         </option>
                       )}
 
-                    {TIME_ZONES.map(
-                      (item) => (
-                        <option
-                          key={item.value}
-                          value={item.value}
-                        >
-                          {item.label}
-                        </option>
-                      )
-                    )}
+                    {TIME_ZONES.map((item) => (
+                      <option
+                        key={item.value}
+                        value={item.value}
+                      >
+                        {item.label}
+                      </option>
+                    ))}
                   </select>
 
                   <ChevronDown
@@ -1345,8 +975,6 @@ export default function CreateOrderForm() {
                 </div>
               </div>
 
-              {/* SPACING */}
-
               <div>
                 <label className="mb-1.5 block text-sm font-semibold text-gray-700">
                   Spacing
@@ -1357,36 +985,29 @@ export default function CreateOrderForm() {
                     "Single",
                     "1.5 Spacing",
                     "Double",
-                  ].map(
-                    (option) => (
-                      <button
-                        key={option}
-                        type="button"
-                        onClick={() =>
-                          setSpacing(
-                            option
-                          )
+                  ].map((option) => (
+                    <button
+                      key={option}
+                      type="button"
+                      onClick={() =>
+                        setSpacing(option)
+                      }
+                      className={`
+                        px-2 py-3 text-xs
+                        font-semibold
+                        transition sm:text-sm
+                        ${
+                          spacing === option
+                            ? "bg-blue-600 text-white"
+                            : "bg-white text-gray-600 hover:bg-gray-50"
                         }
-                        className={`
-                          px-2 py-3 text-xs
-                          font-semibold
-                          transition sm:text-sm
-                          ${
-                            spacing ===
-                            option
-                              ? "bg-blue-600 text-white"
-                              : "bg-white text-gray-600 hover:bg-gray-50"
-                          }
-                        `}
-                      >
-                        {option}
-                      </button>
-                    )
-                  )}
+                      `}
+                    >
+                      {option}
+                    </button>
+                  ))}
                 </div>
               </div>
-
-              {/* TECHNICAL NOTICE */}
 
               {technicalOrder && (
                 <div className="rounded-xl border border-orange-200 bg-orange-50 p-4">
@@ -1415,16 +1036,12 @@ export default function CreateOrderForm() {
                 </div>
               )}
 
-              {/* ERROR */}
-
               {submitError && (
                 <ErrorMessage
                   message={submitError}
                 />
               )}
             </div>
-
-            {/* FOOTER */}
 
             <div className="border-t border-gray-100 p-4 sm:px-6">
               <button
@@ -1433,17 +1050,11 @@ export default function CreateOrderForm() {
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3.5 text-sm font-bold text-white transition hover:bg-blue-700 sm:ml-auto sm:w-auto"
               >
                 Continue
-                <ArrowRight
-                  size={18}
-                />
+                <ArrowRight size={18} />
               </button>
             </div>
           </section>
         )}
-
-        {/* =================================================
-            STEP 2
-        ================================================= */}
 
         {step === 2 && (
           <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
@@ -1459,8 +1070,6 @@ export default function CreateOrderForm() {
             </div>
 
             <div className="space-y-4 p-4 sm:p-6">
-              {/* INSTRUCTIONS */}
-
               <div>
                 <label className="mb-1.5 block text-sm font-semibold text-gray-700">
                   Assignment instructions
@@ -1469,17 +1078,13 @@ export default function CreateOrderForm() {
                 <textarea
                   value={instructions}
                   onChange={(event) =>
-                    setInstructions(
-                      event.target.value
-                    )
+                    setInstructions(event.target.value)
                   }
                   rows={7}
                   placeholder="Tell us exactly what needs to be done. Include your lecturer's instructions, questions, requirements, grading rubric, formatting requirements, sources, or anything else we should know."
                   className="w-full resize-y rounded-xl border border-gray-300 px-4 py-3 text-sm leading-6 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 />
               </div>
-
-              {/* CITATION */}
 
               <div>
                 <label className="mb-1.5 block text-sm font-semibold text-gray-700">
@@ -1493,9 +1098,7 @@ export default function CreateOrderForm() {
                   <select
                     value={citationStyle}
                     onChange={(event) =>
-                      setCitationStyle(
-                        event.target.value
-                      )
+                      setCitationStyle(event.target.value)
                     }
                     className="w-full appearance-none rounded-xl border border-gray-300 bg-white px-4 py-3 pr-10 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                   >
@@ -1503,16 +1106,14 @@ export default function CreateOrderForm() {
                       Select citation style
                     </option>
 
-                    {CITATION_STYLES.map(
-                      (item) => (
-                        <option
-                          key={item}
-                          value={item}
-                        >
-                          {item}
-                        </option>
-                      )
-                    )}
+                    {CITATION_STYLES.map((item) => (
+                      <option
+                        key={item}
+                        value={item}
+                      >
+                        {item}
+                      </option>
+                    ))}
                   </select>
 
                   <ChevronDown
@@ -1521,8 +1122,6 @@ export default function CreateOrderForm() {
                   />
                 </div>
               </div>
-
-              {/* FILE UPLOAD */}
 
               <div>
                 <label className="mb-1.5 block text-sm font-semibold text-gray-700">
@@ -1534,9 +1133,7 @@ export default function CreateOrderForm() {
 
                 <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 px-4 py-7 text-center transition hover:border-blue-400 hover:bg-blue-50">
                   <div className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-100 text-blue-600">
-                    <Upload
-                      size={21}
-                    />
+                    <Upload size={21} />
                   </div>
 
                   <p className="mt-2 text-sm font-semibold text-gray-700">
@@ -1556,15 +1153,11 @@ export default function CreateOrderForm() {
                   <input
                     type="file"
                     multiple
-                    onChange={
-                      handleFileChange
-                    }
+                    onChange={handleFileChange}
                     className="hidden"
                   />
                 </label>
               </div>
-
-              {/* FILE LIST */}
 
               {files.length > 0 && (
                 <div className="space-y-2">
@@ -1572,61 +1165,47 @@ export default function CreateOrderForm() {
                     Selected files
                   </p>
 
-                  {files.map(
-                    (item) => (
-                      <div
-                        key={item.id}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white px-3 py-3"
-                      >
-                        <div className="flex min-w-0 items-center gap-3">
-                          <Paperclip
-                            size={17}
-                            className="shrink-0 text-blue-600"
-                          />
+                  {files.map((item) => (
+                    <div
+                      key={item.id}
+                      className="flex items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white px-3 py-3"
+                    >
+                      <div className="flex min-w-0 items-center gap-3">
+                        <Paperclip
+                          size={17}
+                          className="shrink-0 text-blue-600"
+                        />
 
-                          <div className="min-w-0">
-                            <p className="truncate text-sm font-medium text-gray-700">
-                              {
-                                item.file
-                                  .name
-                              }
-                            </p>
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-medium text-gray-700">
+                            {item.file.name}
+                          </p>
 
-                            <p className="text-xs text-gray-400">
-                              {(
-                                item.file
-                                  .size /
-                                1024 /
-                                1024
-                              ).toFixed(
-                                2
-                              )}{" "}
-                              MB
-                            </p>
-                          </div>
+                          <p className="text-xs text-gray-400">
+                            {(
+                              item.file.size /
+                              1024 /
+                              1024
+                            ).toFixed(2)}{" "}
+                            MB
+                          </p>
                         </div>
-
-                        <button
-                          type="button"
-                          onClick={() =>
-                            removeFile(
-                              item.id
-                            )
-                          }
-                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-gray-400 hover:bg-red-50 hover:text-red-600"
-                          aria-label="Remove file"
-                        >
-                          <X
-                            size={17}
-                          />
-                        </button>
                       </div>
-                    )
-                  )}
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          removeFile(item.id)
+                        }
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-gray-400 hover:bg-red-50 hover:text-red-600"
+                        aria-label="Remove file"
+                      >
+                        <X size={17} />
+                      </button>
+                    </div>
+                  ))}
                 </div>
               )}
-
-              {/* TECHNICAL MATERIAL NOTICE */}
 
               {technicalOrder && (
                 <div className="rounded-xl border border-orange-200 bg-orange-50 p-4">
@@ -1663,18 +1242,13 @@ export default function CreateOrderForm() {
               )}
             </div>
 
-            {/* FOOTER */}
-
             <div className="flex flex-col-reverse gap-3 border-t border-gray-100 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
               <button
                 type="button"
                 onClick={handleBack}
                 className="flex w-full items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-5 py-3.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 sm:w-auto"
               >
-                <ArrowLeft
-                  size={18}
-                />
-
+                <ArrowLeft size={18} />
                 Back
               </button>
 
@@ -1684,23 +1258,14 @@ export default function CreateOrderForm() {
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3.5 text-sm font-bold text-white hover:bg-blue-700 sm:w-auto"
               >
                 Review Order
-
-                <ArrowRight
-                  size={18}
-                />
+                <ArrowRight size={18} />
               </button>
             </div>
           </section>
         )}
 
-        {/* =================================================
-            STEP 3
-        ================================================= */}
-
         {step === 3 && (
           <div className="space-y-4">
-            {/* REVIEW */}
-
             <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
               <div className="border-b border-gray-100 px-4 py-4 sm:px-6">
                 <h2 className="text-lg font-bold text-gray-900">
@@ -1746,8 +1311,6 @@ export default function CreateOrderForm() {
                     }
                   />
 
-                  {/* NEW TIMEZONE REVIEW */}
-
                   <SummaryItem
                     label="Timezone"
                     value={timezone}
@@ -1766,13 +1329,10 @@ export default function CreateOrderForm() {
                   <SummaryItem
                     label="Citation"
                     value={
-                      citationStyle ||
-                      "Not Required"
+                      citationStyle || "Not Required"
                     }
                   />
                 </div>
-
-                {/* INSTRUCTIONS */}
 
                 <div className="mt-4 rounded-xl bg-gray-50 p-4">
                   <p className="text-xs font-bold uppercase tracking-wide text-gray-400">
@@ -1784,8 +1344,6 @@ export default function CreateOrderForm() {
                   </p>
                 </div>
 
-                {/* FILES */}
-
                 {files.length > 0 && (
                   <div className="mt-4">
                     <p className="text-xs font-bold uppercase tracking-wide text-gray-400">
@@ -1793,37 +1351,26 @@ export default function CreateOrderForm() {
                     </p>
 
                     <div className="mt-2 space-y-2">
-                      {files.map(
-                        (item) => (
-                          <div
-                            key={
-                              item.id
-                            }
-                            className="flex items-center gap-2 text-sm text-gray-600"
-                          >
-                            <Paperclip
-                              size={15}
-                              className="text-blue-600"
-                            />
+                      {files.map((item) => (
+                        <div
+                          key={item.id}
+                          className="flex items-center gap-2 text-sm text-gray-600"
+                        >
+                          <Paperclip
+                            size={15}
+                            className="text-blue-600"
+                          />
 
-                            <span className="truncate">
-                              {
-                                item.file
-                                  .name
-                              }
-                            </span>
-                          </div>
-                        )
-                      )}
+                          <span className="truncate">
+                            {item.file.name}
+                          </span>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 )}
               </div>
             </section>
-
-            {/* =================================================
-                PRICING NOTICE
-            ================================================= */}
 
             <section
               className={`
@@ -1848,9 +1395,7 @@ export default function CreateOrderForm() {
                     }
                   `}
                 >
-                  <Info
-                    size={20}
-                  />
+                  <Info size={20} />
                 </div>
 
                 <div>
@@ -1876,11 +1421,11 @@ export default function CreateOrderForm() {
                       </h3>
 
                       <p className="mt-1 text-sm leading-5 text-blue-800">
-                        Your price will be calculated by our
+                        Your full price will be calculated by our
                         server using your academic level,
-                        number of pages and deadline. The
-                        required deposit is calculated by the
-                        server as well.
+                        number of pages and deadline. The full
+                        quoted amount will be due upfront after
+                        your order is submitted.
                       </p>
                     </>
                   )}
@@ -1888,25 +1433,17 @@ export default function CreateOrderForm() {
               </div>
             </section>
 
-            {/* ERROR */}
-
             {submitError && (
               <ErrorMessage
                 message={submitError}
               />
             )}
 
-            {/* SUCCESS */}
-
             {successMessage && (
               <div className="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-700">
                 {successMessage}
               </div>
             )}
-
-            {/* =================================================
-                ACTIONS
-            ================================================= */}
 
             <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
               <button
@@ -1915,10 +1452,7 @@ export default function CreateOrderForm() {
                 disabled={submitting}
                 className="flex w-full items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-5 py-3.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
               >
-                <ArrowLeft
-                  size={18}
-                />
-
+                <ArrowLeft size={18} />
                 Back
               </button>
 
@@ -1933,15 +1467,11 @@ export default function CreateOrderForm() {
                       size={18}
                       className="animate-spin"
                     />
-
                     Submitting...
                   </>
                 ) : (
                   <>
-                    <CheckCircle2
-                      size={18}
-                    />
-
+                    <CheckCircle2 size={18} />
                     Submit Order
                   </>
                 )}

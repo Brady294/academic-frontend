@@ -8,6 +8,22 @@ import api from "@/lib/axios";
 |--------------------------------------------------------------------------
 */
 
+export interface AdminPaymentClaim {
+  id: number;
+  order_id: number;
+  user_id: number;
+  payment_method: string;
+  status: "pending" | "approved" | "rejected";
+  amount_received_kes: number | null;
+  review_note: string | null;
+  reviewed_by: number | null;
+  submitted_at: string;
+  reviewed_at: string | null;
+  first_name?: string;
+  last_name?: string;
+  email?: string;
+}
+
 export interface AdminOrder {
   id: number;
   user_id: number;
@@ -33,6 +49,11 @@ export interface AdminOrder {
 
   client_timezone: string | null;
 
+  payment_claim_status?: "pending" | "approved" | "rejected" | null;
+  payment_method?: string | null;
+  payment_approved?: boolean;
+  payment_claims?: AdminPaymentClaim[];
+
   created_at: string;
   updated_at: string;
 }
@@ -57,6 +78,7 @@ export interface AdminOrderStatistics {
   completedOrders: number;
   cancelledOrders: number;
   pricingReviewOrders: number;
+  pendingPaymentClaims?: number;
   totalStudents: number;
   totalBudget: number;
 }
@@ -91,21 +113,19 @@ export interface AdminOrderFilters {
 export async function getAdminOrders(
   filters: AdminOrderFilters = {}
 ): Promise<AdminOrdersResponse> {
-  const response =
-    await api.get<AdminOrdersResponse>(
-      "/admin/orders",
-      {
-        params: {
-          page: filters.page ?? 1,
-          limit: filters.limit ?? 10,
-          search: filters.search ?? "",
-          status: filters.status ?? "",
-          pricing_status:
-            filters.pricing_status ?? "",
-          sort: filters.sort ?? "desc",
-        },
-      }
-    );
+  const response = await api.get<AdminOrdersResponse>(
+    "/admin/orders",
+    {
+      params: {
+        page: filters.page ?? 1,
+        limit: filters.limit ?? 10,
+        search: filters.search ?? "",
+        status: filters.status ?? "",
+        pricing_status: filters.pricing_status ?? "",
+        sort: filters.sort ?? "desc",
+      },
+    }
+  );
 
   return response.data;
 }
@@ -121,10 +141,9 @@ export async function getAdminOrders(
 */
 
 export async function getAdminOrderStatistics(): Promise<AdminOrderStatisticsResponse> {
-  const response =
-    await api.get<AdminOrderStatisticsResponse>(
-      "/admin/orders/statistics"
-    );
+  const response = await api.get<AdminOrderStatisticsResponse>(
+    "/admin/orders/statistics"
+  );
 
   return response.data;
 }
@@ -145,11 +164,10 @@ export async function getAdminOrder(
   success: boolean;
   order: AdminOrder;
 }> {
-  const response =
-    await api.get<{
-      success: boolean;
-      order: AdminOrder;
-    }>(`/admin/orders/${id}`);
+  const response = await api.get<{
+    success: boolean;
+    order: AdminOrder;
+  }>(`/admin/orders/${id}`);
 
   return response.data;
 }

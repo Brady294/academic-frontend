@@ -4,11 +4,15 @@ export interface DashboardStatOrder {
   id: number;
   title: string;
   subject: string;
-  pages?: number;
-  budget?: number;
+  pages?: number | null;
+  budget?: number | string | null;
   status: string;
   deadline: string;
-  client_timezone?: string;
+  client_timezone?: string | null;
+  pricing_status?: string | null;
+  payment_claim_status?: "pending" | "approved" | "rejected" | null;
+  payment_method?: string | null;
+  payment_approved?: boolean;
   created_at?: string;
 }
 

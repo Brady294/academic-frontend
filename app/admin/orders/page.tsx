@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
@@ -37,6 +36,9 @@ type Order = {
   pricing_status: string | null;
   assigned_admin_id: number | null;
   client_timezone: string | null;
+  payment_claim_status?: string | null;
+  payment_method?: string | null;
+  payment_approved?: boolean;
   created_at: string;
   updated_at: string;
 };
@@ -59,6 +61,7 @@ type OrderStatistics = {
   completedOrders: number;
   cancelledOrders: number;
   pricingReviewOrders: number;
+  pendingPaymentClaims: number;
   totalStudents: number;
   totalBudget: number;
 };
@@ -146,6 +149,29 @@ function pricingClasses(value: string | null | undefined) {
   }
 
   return "bg-gray-100 text-gray-600 ring-gray-500/20";
+}
+
+function paymentClasses(value: string | null | undefined, approved?: boolean) {
+  if (approved || value === "approved") {
+    return "bg-green-50 text-green-700 ring-green-600/20";
+  }
+
+  if (value === "pending") {
+    return "bg-amber-50 text-amber-700 ring-amber-600/20";
+  }
+
+  if (value === "rejected") {
+    return "bg-red-50 text-red-700 ring-red-600/20";
+  }
+
+  return "bg-gray-100 text-gray-600 ring-gray-500/20";
+}
+
+function paymentLabel(value: string | null | undefined, approved?: boolean) {
+  if (approved || value === "approved") return "Approved";
+  if (value === "pending") return "Awaiting verification";
+  if (value === "rejected") return "Rejected";
+  return "No payment claim";
 }
 
 function StatCard({
@@ -369,7 +395,7 @@ export default function AdminOrdersPage() {
       </div>
 
       {/* Secondary statistics */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <div className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
           <div className="rounded-lg bg-blue-50 p-2.5 text-blue-600">
             <Users size={20} />
@@ -390,6 +416,18 @@ export default function AdminOrdersPage() {
             <p className="text-xs text-gray-500">Pricing reviews</p>
             <p className="text-lg font-semibold text-gray-900">
               {statistics?.pricingReviewOrders ?? "—"}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+          <div className="rounded-lg bg-amber-50 p-2.5 text-amber-600">
+            <Wallet size={20} />
+          </div>
+          <div>
+            <p className="text-xs text-gray-500">Pending payment claims</p>
+            <p className="text-lg font-semibold text-gray-900">
+              {statistics?.pendingPaymentClaims ?? "—"}
             </p>
           </div>
         </div>
@@ -517,7 +555,7 @@ export default function AdminOrdersPage() {
         )}
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[1050px] text-left">
+          <table className="w-full min-w-[1200px] text-left">
             <thead className="bg-gray-50">
               <tr className="border-b border-gray-200">
                 <th className="px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-gray-500">
@@ -539,6 +577,9 @@ export default function AdminOrdersPage() {
                   Pricing
                 </th>
                 <th className="px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-gray-500">
+                  Payment
+                </th>
+                <th className="px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-gray-500">
                   Status
                 </th>
                 <th className="px-5 py-3.5 text-right text-xs font-semibold uppercase tracking-wider text-gray-500">
@@ -551,7 +592,7 @@ export default function AdminOrdersPage() {
               {loading ? (
                 Array.from({ length: 5 }).map((_, index) => (
                   <tr key={index}>
-                    {Array.from({ length: 8 }).map((__, cellIndex) => (
+                    {Array.from({ length: 9 }).map((__, cellIndex) => (
                       <td key={cellIndex} className="px-5 py-5">
                         <div className="h-4 animate-pulse rounded bg-gray-100" />
                       </td>
@@ -560,7 +601,7 @@ export default function AdminOrdersPage() {
                 ))
               ) : orders.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="px-5 py-16 text-center">
+                  <td colSpan={9} className="px-5 py-16 text-center">
                     <div className="mx-auto flex max-w-sm flex-col items-center">
                       <div className="rounded-full bg-gray-100 p-4 text-gray-400">
                         <ClipboardList size={25} />
@@ -645,6 +686,25 @@ export default function AdminOrdersPage() {
                       >
                         {formatStatus(order.pricing_status)}
                       </span>
+                    </td>
+
+                    <td className="px-5 py-4">
+                      <span
+                        className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${paymentClasses(
+                          order.payment_claim_status,
+                          order.payment_approved
+                        )}`}
+                      >
+                        {paymentLabel(
+                          order.payment_claim_status,
+                          order.payment_approved
+                        )}
+                      </span>
+                      {order.payment_method && (
+                        <p className="mt-1 text-xs text-gray-500">
+                          {formatStatus(order.payment_method)}
+                        </p>
+                      )}
                     </td>
 
                     <td className="px-5 py-4">

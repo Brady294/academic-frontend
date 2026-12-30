@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -19,6 +18,7 @@ import {
   Menu,
   X,
   ChevronRight,
+  CreditCard,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 
@@ -60,6 +60,11 @@ const managementNavigation = [
     label: "Notifications",
     href: "/admin/notifications",
     icon: Bell,
+  },
+  {
+    label: "Payment Methods",
+    href: "/admin/settings/payment-methods",
+    icon: CreditCard,
   },
   {
     label: "Settings",

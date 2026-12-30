@@ -59,6 +59,50 @@ function getStatus(status: string) {
   );
 }
 
+function getPaymentStatus(order: {
+  budget?: number | string | null;
+  pricing_status?: string | null;
+  payment_claim_status?: "pending" | "approved" | "rejected" | null;
+  payment_approved?: boolean;
+}) {
+  if (
+    order.pricing_status === "pending_review" ||
+    order.budget === null ||
+    order.budget === undefined
+  ) {
+    return {
+      label: "Awaiting quote",
+      className: "bg-gray-50 text-gray-600 ring-1 ring-gray-200",
+    };
+  }
+
+  if (order.payment_approved) {
+    return {
+      label: "Payment approved",
+      className: "bg-green-50 text-green-700 ring-1 ring-green-200",
+    };
+  }
+
+  if (order.payment_claim_status === "pending") {
+    return {
+      label: "Awaiting verification",
+      className: "bg-amber-50 text-amber-700 ring-1 ring-amber-200",
+    };
+  }
+
+  if (order.payment_claim_status === "rejected") {
+    return {
+      label: "Payment rejected",
+      className: "bg-red-50 text-red-700 ring-1 ring-red-200",
+    };
+  }
+
+  return {
+    label: "Awaiting payment",
+    className: "bg-amber-50 text-amber-700 ring-1 ring-amber-200",
+  };
+}
+
 function formatDeadline(deadline: string) {
   if (!deadline) {
     return "No deadline";
@@ -146,6 +190,7 @@ export default function RecentOrders() {
           <div className="divide-y divide-gray-100">
             {recentOrders.map((order) => {
               const status = getStatus(order.status);
+              const paymentStatus = getPaymentStatus(order);
 
               return (
                 <Link
@@ -180,7 +225,6 @@ export default function RecentOrders() {
                       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-gray-500">
                         <span className="inline-flex items-center gap-1.5">
                           <CalendarDays size={14} />
-
                           Due {formatDeadline(order.deadline)}
                         </span>
 
@@ -191,6 +235,14 @@ export default function RecentOrders() {
                               {order.pages === 1 ? "page" : "pages"}
                             </span>
                           )}
+                      </div>
+
+                      <div className="mt-3">
+                        <span
+                          className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold ${paymentStatus.className}`}
+                        >
+                          {paymentStatus.label}
+                        </span>
                       </div>
                     </div>
 

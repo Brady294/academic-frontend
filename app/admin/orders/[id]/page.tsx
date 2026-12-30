@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
@@ -18,28 +17,20 @@ import {
   AlertCircle,
   ClipboardList,
   X,
+  Banknote,
 } from "lucide-react";
 import api from "@/lib/axios";
+import {
+  AdminPaymentClaim,
+  AdminOrder,
+} from "@/services/adminOrderService";
+import {
+  getAdminOrderPaymentClaims,
+  reviewPaymentClaim,
+} from "@/services/paymentService";
 
-type Order = {
-  id: number;
-  user_id: number;
-  title: string | null;
-  subject: string | null;
-  service_type: string | null;
-  academic_level: string | null;
-  pages: number | null;
-  spacing: string | null;
-  citation_style: string | null;
-  deadline: string | null;
-  instructions: string | null;
-  budget: number | string | null;
-  status: string;
-  pricing_status: string;
-  assigned_admin_id: number | null;
-  client_timezone: string | null;
-  created_at: string;
-  updated_at: string;
+type Order = AdminOrder & {
+  payment_claims?: AdminPaymentClaim[];
 };
 
 type AdminUser = {
@@ -127,6 +118,23 @@ function formatCurrency(value: number | string | null | undefined) {
   }).format(amount);
 }
 
+function formatKes(value: number | string | null | undefined) {
+  if (value === null || value === undefined || value === "") {
+    return "—";
+  }
+
+  const amount = Number(value);
+
+  if (!Number.isFinite(amount)) return "—";
+
+  return new Intl.NumberFormat("en-KE", {
+    style: "currency",
+    currency: "KES",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(amount);
+}
+
 function formatLabel(value: string | null | undefined) {
   if (!value) return "—";
 
@@ -169,6 +177,20 @@ function getPricingClass(status: string | null | undefined) {
   }
 
   return "bg-gray-100 text-gray-600 ring-gray-500/20";
+}
+
+function getClaimClass(status: string | null | undefined) {
+  const normalized = (status || "").toLowerCase().trim();
+
+  if (normalized === "approved") {
+    return "bg-green-50 text-green-700";
+  }
+
+  if (normalized === "rejected") {
+    return "bg-red-50 text-red-700";
+  }
+
+  return "bg-amber-50 text-amber-700";
 }
 
 function SectionHeader({
@@ -231,6 +253,7 @@ export default function AdminOrderDetailsPage() {
 
   const [order, setOrder] = useState<Order | null>(null);
   const [admins, setAdmins] = useState<AdminUser[]>([]);
+  const [paymentClaims, setPaymentClaims] = useState<AdminPaymentClaim[]>([]);
 
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -238,9 +261,17 @@ export default function AdminOrderDetailsPage() {
 
   const [updatingStatus, setUpdatingStatus] = useState(false);
   const [assigningAdmin, setAssigningAdmin] = useState(false);
+  const [reviewingClaimId, setReviewingClaimId] = useState<number | null>(null);
 
   const [actionMessage, setActionMessage] = useState("");
   const [actionError, setActionError] = useState("");
+
+  const [receivedAmounts, setReceivedAmounts] = useState<
+    Record<number, string>
+  >({});
+  const [reviewNotes, setReviewNotes] = useState<
+    Record<number, string>
+  >({});
 
   const loadOrder = useCallback(
     async (showRefresh = false) => {
@@ -287,6 +318,17 @@ export default function AdminOrderDetailsPage() {
     [orderId]
   );
 
+  const loadPaymentClaims = useCallback(async () => {
+    if (!orderId) return;
+
+    try {
+      const response = await getAdminOrderPaymentClaims(orderId);
+      setPaymentClaims(response.claims ?? []);
+    } catch (err) {
+      console.error("LOAD PAYMENT CLAIMS ERROR:", err);
+    }
+  }, [orderId]);
+
   const loadAdmins = useCallback(async () => {
     try {
       const response = await api.get("/admin/order-actions/admins");
@@ -304,7 +346,8 @@ export default function AdminOrderDetailsPage() {
   useEffect(() => {
     loadOrder();
     loadAdmins();
-  }, [loadOrder, loadAdmins]);
+    loadPaymentClaims();
+  }, [loadOrder, loadAdmins, loadPaymentClaims]);
 
   async function updateStatus(newStatus: string) {
     if (!order || !ORDER_STATUSES.includes(newStatus)) return;
@@ -402,6 +445,59 @@ export default function AdminOrderDetailsPage() {
     }
   }
 
+  async function handleReviewClaim(
+    claim: AdminPaymentClaim,
+    status: "approved" | "rejected"
+  ) {
+    const amountValue = receivedAmounts[claim.id] ?? "";
+    const amount = Number(amountValue);
+    const reviewNote = reviewNotes[claim.id]?.trim() ?? "";
+
+    if (
+      status === "approved" &&
+      (!amountValue || !Number.isFinite(amount) || amount <= 0)
+    ) {
+      setActionError(
+        "Enter the actual KES amount received before approving this payment."
+      );
+      setActionMessage("");
+      return;
+    }
+
+    try {
+      setReviewingClaimId(claim.id);
+      setActionMessage("");
+      setActionError("");
+
+      await reviewPaymentClaim(claim.id, {
+        status,
+        ...(status === "approved"
+          ? { amount_received_kes: amount }
+          : {}),
+        ...(reviewNote ? { review_note: reviewNote } : {}),
+      });
+
+      setActionMessage(
+        status === "approved"
+          ? "Payment claim approved. The order payment is now verified."
+          : "Payment claim rejected."
+      );
+
+      await Promise.all([
+        loadOrder(true),
+        loadPaymentClaims(),
+      ]);
+    } catch (err: unknown) {
+      console.error("REVIEW PAYMENT CLAIM ERROR:", err);
+
+      setActionError(
+        getApiErrorMessage(err, "Failed to review payment claim.")
+      );
+    } finally {
+      setReviewingClaimId(null);
+    }
+  }
+
   function getAdminName(adminId: number | null) {
     if (!adminId) return "Unassigned";
 
@@ -469,9 +565,12 @@ export default function AdminOrderDetailsPage() {
     );
   }
 
+  const pendingClaims = paymentClaims.filter(
+    (claim) => claim.status === "pending"
+  );
+
   return (
     <div className="space-y-6">
-      {/* Page heading */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <div className="flex items-center gap-2 text-sm text-gray-500">
@@ -489,13 +588,16 @@ export default function AdminOrderDetailsPage() {
           </h1>
 
           <p className="mt-1 text-sm text-gray-500">
-            Review the assignment and manage its status and administrator.
+            Review the assignment, verify payment and manage its status.
           </p>
         </div>
 
         <button
           type="button"
-          onClick={() => loadOrder(true)}
+          onClick={() => {
+            loadOrder(true);
+            loadPaymentClaims();
+          }}
           disabled={refreshing}
           className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 disabled:opacity-60"
         >
@@ -515,7 +617,6 @@ export default function AdminOrderDetailsPage() {
         Back to Orders
       </Link>
 
-      {/* Order summary */}
       <section className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm md:p-7">
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-start">
           <div className="min-w-0">
@@ -574,14 +675,13 @@ export default function AdminOrderDetailsPage() {
               {formatCurrency(order.budget)}
             </p>
             <p className="mt-1 text-xs text-gray-400">
-              Budget recorded for this order
+              Full quoted amount in USD
             </p>
           </div>
         </div>
       </section>
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
-        {/* Main column */}
         <div className="space-y-6">
           <section className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
             <SectionHeader
@@ -617,7 +717,6 @@ export default function AdminOrderDetailsPage() {
             </div>
           </section>
 
-          {/* Deadline */}
           <section className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm md:p-6">
             <div className="flex items-start gap-4">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
@@ -641,7 +740,6 @@ export default function AdminOrderDetailsPage() {
             </div>
           </section>
 
-          {/* Instructions */}
           <section className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
             <SectionHeader
               icon={MessageSquare}
@@ -661,7 +759,6 @@ export default function AdminOrderDetailsPage() {
             </div>
           </section>
 
-          {/* Files placeholder */}
           <section className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
             <SectionHeader icon={FileText} title="Order files" />
 
@@ -678,11 +775,226 @@ export default function AdminOrderDetailsPage() {
               </div>
             </div>
           </section>
+
+          {/* Payment verification */}
+          <section className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+            <SectionHeader
+              icon={Banknote}
+              title="Payment verification"
+            />
+
+            <div className="space-y-5 p-5 md:p-6">
+              <div className="rounded-lg bg-gray-50 p-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                      Payment claims awaiting review
+                    </p>
+                    <p className="mt-1 text-2xl font-bold text-gray-900">
+                      {pendingClaims.length}
+                    </p>
+                  </div>
+
+                  <span
+                    className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                      order.payment_approved
+                        ? "bg-green-100 text-green-700"
+                        : "bg-amber-100 text-amber-700"
+                    }`}
+                  >
+                    {order.payment_approved
+                      ? "Payment approved"
+                      : "Not yet approved"}
+                  </span>
+                </div>
+
+                <p className="mt-3 text-sm text-gray-600">
+                  Compare each claim with the M-Pesa statement. Enter the
+                  actual KES amount received before approving a claim.
+                </p>
+              </div>
+
+              {paymentClaims.length === 0 ? (
+                <div className="rounded-xl border border-dashed border-gray-200 p-6 text-center">
+                  <Wallet className="mx-auto h-8 w-8 text-gray-300" />
+                  <p className="mt-3 text-sm font-semibold text-gray-700">
+                    No payment claims submitted
+                  </p>
+                  <p className="mt-1 text-xs text-gray-400">
+                    Student payment confirmations will appear here.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {paymentClaims.map((claim) => {
+                    const isPending = claim.status === "pending";
+                    const isReviewing = reviewingClaimId === claim.id;
+
+                    return (
+                      <div
+                        key={claim.id}
+                        className="rounded-xl border border-gray-200 p-4"
+                      >
+                        <div className="flex flex-wrap items-start justify-between gap-3">
+                          <div>
+                            <p className="font-semibold text-gray-900">
+                              {claim.first_name || claim.last_name
+                                ? `${claim.first_name ?? ""} ${claim.last_name ?? ""}`.trim()
+                                : `Student #${claim.user_id}`}
+                            </p>
+
+                            {claim.email && (
+                              <p className="mt-1 text-xs text-gray-500">
+                                {claim.email}
+                              </p>
+                            )}
+                          </div>
+
+                          <span
+                            className={`rounded-full px-3 py-1 text-xs font-semibold ${getClaimClass(
+                              claim.status
+                            )}`}
+                          >
+                            {formatLabel(claim.status)}
+                          </span>
+                        </div>
+
+                        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                          <div className="rounded-lg bg-gray-50 p-3">
+                            <p className="text-xs text-gray-500">
+                              Payment method
+                            </p>
+                            <p className="mt-1 text-sm font-semibold text-gray-900">
+                              {formatLabel(claim.payment_method)}
+                            </p>
+                          </div>
+
+                          <div className="rounded-lg bg-gray-50 p-3">
+                            <p className="text-xs text-gray-500">
+                              Submitted
+                            </p>
+                            <p className="mt-1 text-sm font-semibold text-gray-900">
+                              {formatDateTime(claim.submitted_at)}
+                            </p>
+                          </div>
+                        </div>
+
+                        {claim.amount_received_kes !== null && (
+                          <div className="mt-3 rounded-lg bg-green-50 p-3">
+                            <p className="text-xs text-green-700">
+                              Amount recorded as received
+                            </p>
+                            <p className="mt-1 font-bold text-green-800">
+                              {formatKes(claim.amount_received_kes)}
+                            </p>
+                          </div>
+                        )}
+
+                        {claim.review_note && (
+                          <div className="mt-3 rounded-lg bg-gray-50 p-3">
+                            <p className="text-xs font-semibold text-gray-500">
+                              Review note
+                            </p>
+                            <p className="mt-1 whitespace-pre-wrap text-sm text-gray-700">
+                              {claim.review_note}
+                            </p>
+                          </div>
+                        )}
+
+                        {isPending && (
+                          <div className="mt-4 space-y-3 border-t border-gray-100 pt-4">
+                            <div>
+                              <label
+                                htmlFor={`received-amount-${claim.id}`}
+                                className="mb-1.5 block text-xs font-semibold text-gray-600"
+                              >
+                                Actual amount received (KES)
+                              </label>
+
+                              <input
+                                id={`received-amount-${claim.id}`}
+                                type="number"
+                                min="0.01"
+                                step="0.01"
+                                value={receivedAmounts[claim.id] ?? ""}
+                                onChange={(event) =>
+                                  setReceivedAmounts((current) => ({
+                                    ...current,
+                                    [claim.id]: event.target.value,
+                                  }))
+                                }
+                                placeholder="Enter amount from M-Pesa statement"
+                                className="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                              />
+                            </div>
+
+                            <div>
+                              <label
+                                htmlFor={`review-note-${claim.id}`}
+                                className="mb-1.5 block text-xs font-semibold text-gray-600"
+                              >
+                                Review note (optional)
+                              </label>
+
+                              <textarea
+                                id={`review-note-${claim.id}`}
+                                rows={2}
+                                value={reviewNotes[claim.id] ?? ""}
+                                onChange={(event) =>
+                                  setReviewNotes((current) => ({
+                                    ...current,
+                                    [claim.id]: event.target.value,
+                                  }))
+                                }
+                                placeholder="Add a note for this payment review"
+                                className="w-full resize-y rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                              />
+                            </div>
+
+                            <div className="flex flex-col gap-2 sm:flex-row">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleReviewClaim(claim, "approved")
+                                }
+                                disabled={isReviewing}
+                                className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-green-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-60"
+                              >
+                                {isReviewing ? (
+                                  <Loader2
+                                    size={16}
+                                    className="animate-spin"
+                                  />
+                                ) : (
+                                  <CheckCircle2 size={16} />
+                                )}
+                                Approve Payment
+                              </button>
+
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleReviewClaim(claim, "rejected")
+                                }
+                                disabled={isReviewing}
+                                className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-red-200 bg-white px-4 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
+                              >
+                                <X size={16} />
+                                Reject Claim
+                              </button>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </section>
         </div>
 
-        {/* Side column */}
         <aside className="space-y-6">
-          {/* Student */}
           <section className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
             <h2 className="text-sm font-semibold text-gray-900">
               Student
@@ -715,7 +1027,6 @@ export default function AdminOrderDetailsPage() {
             </div>
           </section>
 
-          {/* Current status */}
           <section className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
             <h2 className="text-sm font-semibold text-gray-900">
               Order overview
@@ -751,10 +1062,17 @@ export default function AdminOrderDetailsPage() {
                 label="Budget"
                 value={formatCurrency(order.budget)}
               />
+              <InfoRow
+                label="Payment"
+                value={
+                  order.payment_approved
+                    ? "Approved"
+                    : "Awaiting approval"
+                }
+              />
             </div>
           </section>
 
-          {/* Actions */}
           <section className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
             <h2 className="text-sm font-semibold text-gray-900">
               Manage order
@@ -780,7 +1098,6 @@ export default function AdminOrderDetailsPage() {
               </div>
             )}
 
-            {/* Status */}
             <div className="mt-5">
               <label
                 htmlFor="order-status"
@@ -792,7 +1109,7 @@ export default function AdminOrderDetailsPage() {
               <div className="relative">
                 <select
                   id="order-status"
-                  value={order.status}
+                  value={order.status ?? ""}
                   disabled={updatingStatus}
                   onChange={(event) =>
                     updateStatus(event.target.value)
@@ -812,7 +1129,6 @@ export default function AdminOrderDetailsPage() {
               </div>
             </div>
 
-            {/* Administrator assignment */}
             <div className="mt-5">
               <label
                 htmlFor="assigned-admin"

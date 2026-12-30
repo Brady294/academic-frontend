@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -6,6 +7,7 @@ import {
   CheckCircle2,
   ClipboardList,
   Clock3,
+  CreditCard,
 } from "lucide-react";
 
 import { useDashboard } from "@/contexts/DashboardContext";
@@ -13,13 +15,6 @@ import { useDashboard } from "@/contexts/DashboardContext";
 export default function DashboardStats() {
   const { stats, loading } = useDashboard();
 
-  /*
-   * pendingOrders is calculated from the values already provided
-   * by DashboardContext.
-   *
-   * This prevents TypeScript errors if DashboardStats does not
-   * currently define a pendingOrders property.
-   */
   const pendingOrders = Math.max(
     0,
     stats.totalOrders -
@@ -60,10 +55,18 @@ export default function DashboardStats() {
       iconClass: "bg-purple-50 text-purple-600",
       borderClass: "hover:border-purple-200",
     },
+    {
+      title: "Pending Payments",
+      value: stats.pendingPayments,
+      description: "Payments awaiting admin verification",
+      icon: CreditCard,
+      iconClass: "bg-amber-50 text-amber-600",
+      borderClass: "hover:border-amber-200",
+    },
   ];
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-4">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-5">
       {cards.map((card) => {
         const Icon = card.icon;
 
