@@ -31,7 +31,7 @@ export const registerUser = async (
   return response.data;
 };
 
-// Verify user email and receive authentication tokens
+// Verify email
 export const verifyEmail = async (
   email: string,
   code: string
@@ -44,7 +44,7 @@ export const verifyEmail = async (
   return response.data;
 };
 
-// Resend email verification code
+// Resend verification code
 export const resendVerificationCode = async (
   email: string
 ): Promise<{ message: string }> => {
@@ -80,7 +80,7 @@ export const googleLogin = async (
   return response.data;
 };
 
-// Refresh authentication token
+// Refresh access token
 export const refreshToken = async (
   token: string
 ): Promise<{ accessToken: string }> => {
@@ -124,8 +124,14 @@ export const resetPassword = async (
 
 // Logout user
 export const logoutUser = async (
-  token: string
+  token?: string
 ): Promise<{ message: string }> => {
+  // Local logout is handled by AuthContext.
+  // Only call the backend if a token is explicitly supplied.
+  if (!token) {
+    return { message: "Logged out successfully." };
+  }
+
   const response = await api.post<{ message: string }>(
     "/auth/logout",
     { refreshToken: token }
