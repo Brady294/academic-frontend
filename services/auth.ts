@@ -1,3 +1,4 @@
+
 import api from "@/lib/axios";
 import {
   AuthResponse,
@@ -5,13 +6,26 @@ import {
   LoginData,
 } from "@/types/auth";
 
+interface RegisterResponse {
+  message: string;
+  email: string;
+  requiresVerification: boolean;
+}
+
 // Register a new user
 export const registerUser = async (
   data: RegisterData
-): Promise<AuthResponse> => {
-  const response = await api.post<AuthResponse>(
+): Promise<RegisterResponse> => {
+  const name = `${data.firstName} ${data.lastName}`.trim();
+
+  const response = await api.post<RegisterResponse>(
     "/auth/register",
-    data
+    {
+      name,
+      email: data.email,
+      password: data.password,
+      confirmPassword: data.confirmPassword,
+    }
   );
 
   return response.data;
@@ -35,7 +49,7 @@ export const resendVerificationCode = async (
   email: string
 ): Promise<{ message: string }> => {
   const response = await api.post<{ message: string }>(
-    "/auth/resend-verification",
+    "/auth/resend-code",
     { email }
   );
 
@@ -71,11 +85,9 @@ export const refreshToken = async (
   token: string
 ): Promise<{
   accessToken: string;
-  refreshToken: string;
 }> => {
   const response = await api.post<{
     accessToken: string;
-    refreshToken: string;
   }>("/auth/refresh", {
     refreshToken: token,
   });
@@ -98,11 +110,16 @@ export const forgotPassword = async (
 // Reset password
 export const resetPassword = async (
   token: string,
-  password: string
+  password: string,
+  confirmPassword?: string
 ): Promise<{ message: string }> => {
   const response = await api.post<{ message: string }>(
     "/auth/reset-password",
-    { token, password }
+    {
+      token,
+      password,
+      confirmPassword: confirmPassword ?? password,
+    }
   );
 
   return response.data;
@@ -120,4 +137,4 @@ export const logoutUser = async (
   );
 
   return response.data;
-};s
+};
