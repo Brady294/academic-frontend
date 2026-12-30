@@ -1,129 +1,123 @@
 import api from "@/lib/axios";
-
 import {
+  AuthResponse,
   RegisterData,
   LoginData,
-  AuthResponse,
-  RefreshTokenResponse,
 } from "@/types/auth";
 
+// Register a new user
 export const registerUser = async (
   data: RegisterData
-): Promise<{
-  message: string;
-  email: string;
-  requiresVerification: boolean;
-}> => {
-  const response = await api.post(
+): Promise<AuthResponse> => {
+  const response = await api.post<AuthResponse>(
     "/auth/register",
+    data
+  );
+
+  return response.data;
+};
+
+// Verify user email
+export const verifyEmail = async (
+  email: string,
+  code: string
+): Promise<{ message: string }> => {
+  const response = await api.post<{ message: string }>(
+    "/auth/verify-email",
+    { email, code }
+  );
+
+  return response.data;
+};
+
+// Resend email verification code
+export const resendVerificationCode = async (
+  email: string
+): Promise<{ message: string }> => {
+  const response = await api.post<{ message: string }>(
+    "/auth/resend-verification",
+    { email }
+  );
+
+  return response.data;
+};
+
+// Login with email and password
+export const loginUser = async (
+  data: LoginData
+): Promise<AuthResponse> => {
+  const response = await api.post<AuthResponse>(
+    "/auth/login",
+    data
+  );
+
+  return response.data;
+};
+
+// Login with Google
+export const googleLogin = async (
+  credential: string
+): Promise<AuthResponse> => {
+  const response = await api.post<AuthResponse>(
+    "/auth/google",
+    { credential }
+  );
+
+  return response.data;
+};
+
+// Refresh authentication token
+export const refreshToken = async (
+  token: string
+): Promise<{
+  accessToken: string;
+  refreshToken: string;
+}> => {
+  const response = await api.post<{
+    accessToken: string;
+    refreshToken: string;
+  }>("/auth/refresh", {
+    refreshToken: token,
+  });
+
+  return response.data;
+};
+
+// Request password reset
+export const forgotPassword = async (
+  email: string
+): Promise<{ message: string }> => {
+  const response = await api.post<{ message: string }>(
+    "/auth/forgot-password",
+    { email }
+  );
+
+  return response.data;
+};
+
+// Reset password
+export const resetPassword = async (
+  token: string,
+  password: string
+): Promise<{ message: string }> => {
+  const response = await api.post<{ message: string }>(
+    "/auth/reset-password",
+    { token, password }
+  );
+
+  return response.data;
+};
+
+// Logout user
+export const logoutUser = async (
+  token: string
+): Promise<{ message: string }> => {
+  const response = await api.post<{ message: string }>(
+    "/auth/logout",
     {
-      name: `${data.firstName} ${data.lastName}`,
-      email: data.email,
-      password: data.password,
-      confirmPassword:
-        data.confirmPassword,
+      refreshToken: token,
     }
   );
 
   return response.data;
-};
-
-export const verifyEmail = async (
-  email: string,
-  code: string
-): Promise<AuthResponse> => {
-  const response =
-    await api.post<AuthResponse>(
-      "/auth/verify-email",
-      {
-        email,
-        code,
-      }
-    );
-
-  return response.data;
-};
-
-export const resendVerificationCode =
-  async (
-    email: string
-  ): Promise<{ message: string }> => {
-    const response = await api.post(
-      "/auth/resend-code",
-      {
-        email,
-      }
-    );
-
-    return response.data;
-  };
-
-export const loginUser = async (
-  data: LoginData
-): Promise<AuthResponse> => {
-  const response =
-    await api.post<AuthResponse>(
-      "/auth/login",
-      data
-    );
-
-  return response.data;
-};
-
-export const refreshToken =
-  async (
-    refreshToken: string
-  ): Promise<RefreshTokenResponse> => {
-    const response =
-      await api.post<RefreshTokenResponse>(
-        "/auth/refresh",
-        {
-          refreshToken,
-        }
-      );
-
-    return response.data;
-  };
-
-export const forgotPassword =
-  async (
-    email: string
-  ): Promise<{ message: string }> => {
-    const response = await api.post(
-      "/auth/forgot-password",
-      {
-        email,
-      }
-    );
-
-    return response.data;
-  };
-
-export const resetPassword =
-  async (
-    token: string,
-    password: string,
-    confirmPassword: string
-  ): Promise<{ message: string }> => {
-    const response = await api.post(
-      "/auth/reset-password",
-      {
-        token,
-        password,
-        confirmPassword,
-      }
-    );
-
-    return response.data;
-  };
-
-export const logoutUser = () => {
-  localStorage.removeItem("accessToken");
-  localStorage.removeItem(
-    "refreshToken"
-  );
-  localStorage.removeItem("user");
-
-  delete api.defaults.headers.common
-    .Authorization;
-};
+};s
