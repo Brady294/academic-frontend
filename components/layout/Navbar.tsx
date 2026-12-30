@@ -1,283 +1,175 @@
+
 "use client";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import {
-  ChevronDown,
-  Menu,
-  Search,
-  X,
-} from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 import Logo from "./Logo";
-import ThemeToggle from "../ThemeToggle";
+
+const navigationLinks = [
+  { label: "Writing Help", href: "/services" },
+  { label: "Subjects", href: "/subjects" },
+  { label: "Samples", href: "/samples" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/contact" },
+];
 
 export default function Navbar() {
-
   const [scrolled, setScrolled] = useState(false);
-
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-
     const handleScroll = () => {
-
       setScrolled(window.scrollY > 20);
+    };
 
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+      }
     };
 
     window.addEventListener("scroll", handleScroll);
+    window.addEventListener("keydown", handleKeyDown);
 
-    return () => window.removeEventListener("scroll", handleScroll);
-
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
-  return (
+  const closeMobileMenu = () => {
+    setMobileOpen(false);
+  };
 
+  return (
     <header
-      className={`fixed left-0 top-0 z-50 w-full transition-all duration-300 ${
+      className={`fixed left-0 top-0 z-50 w-full border-b transition-all duration-300 ${
         scrolled
-          ? "border-b border-slate-200 bg-white/90 shadow-lg backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/90"
-          : "bg-transparent"
+          ? "border-slate-200 bg-white/95 shadow-lg backdrop-blur-xl"
+          : "border-transparent bg-white/90 backdrop-blur-md"
       }`}
     >
-
-      <div className="container-page flex h-28 items-center justify-between">
+      <div className="container-page flex h-24 items-center justify-between">
 
         {/* Logo */}
 
-        <Logo />
+        <div onClick={closeMobileMenu}>
+          <Logo />
+        </div>
 
         {/* Desktop Navigation */}
 
-        <nav className="hidden items-center gap-8 text-[16px] font-medium lg:flex">
-
-          <button className="group flex items-center gap-1 transition hover:text-blue-600 dark:text-slate-200">
-
-            Writing Help
-
-            <ChevronDown
-              size={16}
-              className="transition duration-300 group-hover:rotate-180"
-            />
-
-          </button>
-
-          <button className="group flex items-center gap-1 transition hover:text-blue-600 dark:text-slate-200">
-
-            Subjects
-
-            <ChevronDown
-              size={16}
-              className="transition duration-300 group-hover:rotate-180"
-            />
-
-          </button>
-
-          <Link
-            href="#"
-            className="transition hover:text-blue-600 dark:text-slate-200"
-          >
-
-            Samples
-
-          </Link>
-
-          <Link
-            href="#"
-            className="transition hover:text-blue-600 dark:text-slate-200"
-          >
-
-            Pricing
-
-          </Link>
-
-          <Link
-            href="#"
-            className="transition hover:text-blue-600 dark:text-slate-200"
-          >
-
-            Blog
-
-          </Link>
-
-          <Link
-            href="#"
-            className="transition hover:text-blue-600 dark:text-slate-200"
-          >
-
-            Contact
-
-          </Link>
-
+        <nav
+          aria-label="Main navigation"
+          className="hidden items-center gap-7 text-[15px] font-medium lg:flex"
+        >
+          {navigationLinks.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="whitespace-nowrap text-slate-700 transition hover:text-blue-600"
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
-        {/* Right Side */}
+        {/* Desktop Actions */}
 
         <div className="hidden items-center gap-4 lg:flex">
-
-          <button className="rounded-xl p-2 transition hover:bg-slate-100 dark:hover:bg-slate-800">
-
-            <Search
-              size={20}
-              className="text-slate-700 dark:text-slate-300"
-            />
-
-          </button>
-
-          
-                    {/* Login */}
-
           <Link
             href="/login"
-            className="font-semibold text-slate-700 transition hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400"
+            className="whitespace-nowrap font-semibold text-slate-700 transition hover:text-blue-600"
           >
-
             Login
-
           </Link>
-
-          {/* Sign Up */}
 
           <Link
             href="/register"
-            className="btn-secondary px-5 py-2"
+            className="btn-secondary whitespace-nowrap px-5 py-2"
           >
-
             Sign Up
-
           </Link>
 
-       {/* Order Button */}
-
-<Link
-  href="/submit"
-  className="rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-7 py-3 font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
->
-
-  Order Now
-
-</Link>
-
-{/* Appearance */}
-
-<div className="ml-2">
-
-  <ThemeToggle />
-
-</div>
-</div>
-
-        
+          <Link
+            href="/submit"
+            className="whitespace-nowrap rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-6 py-3 font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+          >
+            Order Now
+          </Link>
+        </div>
 
         {/* Mobile Menu Button */}
 
         <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="rounded-xl p-2 transition hover:bg-slate-100 dark:hover:bg-slate-800 lg:hidden"
+          type="button"
+          onClick={() => setMobileOpen((previous) => !previous)}
+          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation"
+          className="rounded-xl p-2 text-slate-800 transition hover:bg-slate-100 lg:hidden"
         >
-
           {mobileOpen ? (
-
-            <X className="text-slate-900 dark:text-white" />
-
+            <X size={26} />
           ) : (
-
-            <Menu className="text-slate-900 dark:text-white" />
-
+            <Menu size={26} />
           )}
-
         </button>
-
       </div>
 
       {/* Mobile Navigation */}
 
       {mobileOpen && (
+        <div
+          id="mobile-navigation"
+          className="border-t border-slate-200 bg-white shadow-xl lg:hidden"
+        >
+          <nav
+            aria-label="Mobile navigation"
+            className="container-page flex flex-col gap-5 py-7"
+          >
+            {navigationLinks.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={closeMobileMenu}
+                className="font-medium text-slate-700 transition hover:text-blue-600"
+              >
+                {item.label}
+              </Link>
+            ))}
 
-        <div className="border-t border-slate-200 bg-white/95 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/95 lg:hidden">
-
-          <div className="container-page flex flex-col gap-5 py-8">
-
-            <Link
-              href="#"
-              className="transition hover:text-blue-600 dark:text-slate-300"
-            >
-              Writing Help
-            </Link>
-
-            <Link
-              href="#"
-              className="transition hover:text-blue-600 dark:text-slate-300"
-            >
-              Subjects
-            </Link>
-
-            <Link
-              href="#"
-              className="transition hover:text-blue-600 dark:text-slate-300"
-            >
-              Samples
-            </Link>
-
-            <Link
-              href="#"
-              className="transition hover:text-blue-600 dark:text-slate-300"
-            >
-              Pricing
-            </Link>
-
-            <Link
-              href="#"
-              className="transition hover:text-blue-600 dark:text-slate-300"
-            >
-              Blog
-            </Link>
-
-            <Link
-              href="#"
-              className="transition hover:text-blue-600 dark:text-slate-300"
-            >
-              Contact
-            </Link>
-
-            <div className="divider my-2" />
+            <div className="my-1 border-t border-slate-200" />
 
             <Link
               href="/login"
-              className="font-semibold transition hover:text-blue-600 dark:text-slate-300"
+              onClick={closeMobileMenu}
+              className="font-semibold text-slate-700 transition hover:text-blue-600"
             >
-
               Login
-
             </Link>
 
             <Link
               href="/register"
+              onClick={closeMobileMenu}
               className="btn-secondary justify-center"
             >
-
               Sign Up
-
             </Link>
 
             <Link
               href="/submit"
+              onClick={closeMobileMenu}
               className="btn-primary justify-center bg-gradient-to-r from-orange-500 to-orange-600"
             >
-
               Order Now
-
             </Link>
-
-          </div>
-
+          </nav>
         </div>
-
       )}
-
     </header>
-
   );
-
-};
+}
