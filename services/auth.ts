@@ -31,12 +31,12 @@ export const registerUser = async (
   return response.data;
 };
 
-// Verify user email
+// Verify user email and receive authentication tokens
 export const verifyEmail = async (
   email: string,
   code: string
-): Promise<{ message: string }> => {
-  const response = await api.post<{ message: string }>(
+): Promise<AuthResponse> => {
+  const response = await api.post<AuthResponse>(
     "/auth/verify-email",
     { email, code }
   );
@@ -83,14 +83,11 @@ export const googleLogin = async (
 // Refresh authentication token
 export const refreshToken = async (
   token: string
-): Promise<{
-  accessToken: string;
-}> => {
-  const response = await api.post<{
-    accessToken: string;
-  }>("/auth/refresh", {
-    refreshToken: token,
-  });
+): Promise<{ accessToken: string }> => {
+  const response = await api.post<{ accessToken: string }>(
+    "/auth/refresh",
+    { refreshToken: token }
+  );
 
   return response.data;
 };
@@ -131,9 +128,7 @@ export const logoutUser = async (
 ): Promise<{ message: string }> => {
   const response = await api.post<{ message: string }>(
     "/auth/logout",
-    {
-      refreshToken: token,
-    }
+    { refreshToken: token }
   );
 
   return response.data;
